@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Login - For Edison J. Maala</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+.bg-gradient {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 25%, #ff6b6b 50%, #ffa07a 75%, #ff8fab 100%);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  z-index: -2;
+}
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.floating-heart {
+  position: fixed;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.3;
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.3; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+.floating-sparkle {
+  position: fixed;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+  z-index: -1;
+  animation: floatUpSparkle linear infinite;
+}
+@keyframes floatUpSparkle {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+.gentle-pulse {
+  animation: gentlePulse 2s ease-in-out infinite;
+}
+@keyframes gentlePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+.glass-card {
+  width: 340px;
+  padding: 32px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  text-align: center;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(255, 100, 130, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  position: relative;
+  z-index: 10;
+}
+@media (min-width: 768px) {
+  .glass-card {
+    width: 420px;
+    padding: 48px;
+  }
+  .glass-card.message-card {
+    width: 460px;
+  }
+}
+.deco-line {
+  width: 64px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.4);
+  margin: 0 auto 24px;
+}
+.input-wrapper {
+  position: relative;
+  width: 90%;
+  margin: 0 auto;
+}
+.input-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 16px;
+}
+.input-field {
+  width: 100%;
+  padding: 12px 16px 12px 44px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  outline: none;
+  font-size: 16px;
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s;
+}
+.input-field::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+.input-field:focus {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.btn-primary {
+  width: 90%;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(90deg, #fb7185, #ec4899);
+  color: white;
+  font-size: 18px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(255, 100, 130, 0.3);
+  white-space: nowrap;
+}
+.btn-primary:hover {
+  transform: scale(1.03);
+  background: linear-gradient(90deg, #fda4af, #f472b6);
+}
+.btn-secondary {
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(90deg, #fb7185, #ec4899);
+  color: white;
+  font-size: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 2px 12px rgba(255, 100, 130, 0.25);
+}
+.btn-secondary:hover {
+  transform: scale(1.05);
+}
+.btn-ghost {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+  background: none;
+  color: white;
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  transition: color 0.3s;
+}
+.btn-ghost:hover {
+  color: #fda4af;
+}
+.btn-logout {
+  padding: 12px 32px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 16px;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+.btn-logout:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.03);
+}
+.error-msg {
+  margin-top: 16px;
+  color: #fecdd3;
+  font-size: 14px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 8px 16px;
+  display: inline-block;
+}
+.toggle-text {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+  opacity: 0.8;
+}
+.deco-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+.deco-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+}
+.deco-dots span:nth-child(2) {
+  background: rgba(255, 255, 255, 0.5);
+}
+.message-text {
+  font-size: 16px;
+  line-height: 1.8;
+  opacity: 0.9;
+  margin-bottom: 16px;
+}
+@media (min-width: 768px) {
+  .message-text {
+    font-size: 18px;
+  }
+}
+.message-text-bold {
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 16px;
+}
+@media (min-width: 768px) {
+  .message-text-bold {
+    font-size: 20px;
+  }
+}
+.share-box {
+  margin-bottom: 24px;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.share-label {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.7;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.share-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.share-input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 12px;
+  color: #be123c;
+  background: rgba(255, 255, 255, 0.8);
+  font-family: 'Poppins', sans-serif;
+}
+.qr-toggle {
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Poppins', sans-serif;
+}
+.qr-toggle:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+.qr-img {
+  width: 140px;
+  height: 140px;
+  border-radius: 12px;
+  margin-top: 16px;
+}
+.page-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+}
+.hidden {
+  display: none !important;
+}
+.heading-font {
+  font-family: 'Dancing Script', cursive;
+}
+.icon-box {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+</style>
+</head>
+<body>
+<div class="bg-gradient"></div>
+<div id="floating-container"></div>
+<div id="login-page" class="page-container">
+  <div class="glass-card">
+    <div class="deco-line"></div>
+    <div class="gentle-pulse" style="font-size: 56px; margin-bottom: 12px;">💕</div>
+    <h1 class="heading-font" style="font-size: 28px; margin-bottom: 4px; opacity: 0.9;">Welcome</h1>
+    <p id="login-subtitle" style="font-size: 14px; opacity: 0.7; margin-bottom: 32px; font-style: italic;">Login to see your surprise</p>
+    <form id="login-form" onsubmit="return handleLogin(event)">
+      <div class="input-wrapper" style="margin-bottom: 16px;">
+        <span class="input-icon">👤</span>
+        <input type="text" id="login-username" class="input-field" placeholder="Username" required>
+      </div>
+      <div class="input-wrapper" style="margin-bottom: 16px;">
+        <span class="input-icon">🔒</span>
+        <input type="password" id="login-password" class="input-field" placeholder="Password" required>
+      </div>
+      <div class="input-wrapper hidden" id="confirm-wrapper" style="margin-bottom: 16px;">
+        <span class="input-icon">✓</span>
+        <input type="password" id="login-confirm" class="input-field" placeholder="Confirm Password">
+      </div>
+      <button type="submit" class="btn-primary" id="submit-btn" style="margin-top: 8px;">Login 💗</button>
+    </form>
+    <p id="error-msg" class="error-msg hidden"></p>
+    <div class="toggle-text">
+      <span id="toggle-text">No account yet? </span>
+      <button type="button" class="btn-ghost" onclick="toggleMode()" id="toggle-btn">Create one</button>
+    </div>
+    <div class="deco-dots">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</div>
+<div id="message-page" class="page-container hidden">
+  <div class="glass-card message-card">
+    <div class="deco-line"></div>
+    <div class="gentle-pulse" style="font-size: 56px; margin-bottom: 8px;">💖</div>
+    <h1 class="heading-font" style="font-size: 28px; margin-bottom: 4px; opacity: 0.9;">To Edison J. Maala</h1>
+    <p style="font-size: 12px; opacity: 0.6; margin-bottom: 32px; fne-block">
